@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini Amazon Marketplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+    }
+    header {
+      background: #131921;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    header input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+    .price {
+      color: #b12704;
+      font-weight: bold;
+    }
+    button {
+      background: #ffd814;
+      border: 1px solid #fcd200;
+      padding: 6px;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #f7ca00;
+    }
+    .cart {
+      position: fixed;
+      right: 0;
+      top: 0;
+      background: white;
+      width: 280px;
+      height: 100%;
+      border-left: 1px solid #ddd;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    .cart h2 {
+      margin-top: 0;
+    }
+    .cart-item {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MiniAmazon</h1>
+  <input type="text" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+</header>
+
+<div class="container" id="productList"></div>
+
+<div class="cart">
+  <h2>🛒 Cart</h2>
+  <div id="cartItems"></div>
+  <hr>
+  <strong>Total: ₹<span id="total">0</span></strong>
+</div>
+
+<script>
+  const products = [
+    { id: 1, name: "Wireless Mouse", price: 599, image: "https://via.placeholder.com/300" },
+    { id: 2, name: "Bluetooth Headphones", price: 1299, image: "https://via.placeholder.com/300" },
+    { id: 3, name: "Smart Watch", price: 1999, image: "https://via.placeholder.com/300" },
+    { id: 4, name: "Laptop Stand", price: 799, image: "https://via.placeholder.com/300" }
+  ];
+
+  let cart = [];
+
+  function displayProducts(list) {
+    const container = document.getElementById("productList");
+    container.innerHTML = "";
+    list.forEach(p => {
+      container.innerHTML += `
+        <div class="card">
+          <img src="${p.image}">
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price}</div>
+          <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      `;
+    });
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartDiv = document.getElementById("cartItems");
+    const totalDiv = document.getElementById("total");
+    cartDiv.innerHTML = "";
+    let total = 0;
+    cart.forEach(item => {
+      total += item.price;
+      cartDiv.innerHTML += `<div class="cart-item">${item.name} - ₹${item.price}</div>`;
+    });
+    totalDiv.innerText = total;
+  }
+
+  function searchProducts(text) {
+    const filtered = products.filter(p =>
+      p.name.toLowerCase().includes(text.toLowerCase())
+    );
+    displayProducts(filtered);
+  }
+
+  displayProducts(products);
+</script>
+
+</body>
+</html>
